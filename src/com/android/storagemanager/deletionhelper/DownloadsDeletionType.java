@@ -35,6 +35,8 @@ import java.io.File;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Set;
+import android.net.Uri;
+import android.content.Intent;
 
 /**
  * The DownloadsDeletionType provides stale download file information to the
@@ -95,6 +97,9 @@ public class DownloadsDeletionType implements DeletionType, LoaderCallbacks<Down
                             succeeded = succeeded && entry.delete();
                         }
                     }
+
+                    mContext.sendBroadcast(new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE,
+                    Uri.fromFile(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS))));
 
                     if (!succeeded) {
                         MetricsLogger.action(activity,
