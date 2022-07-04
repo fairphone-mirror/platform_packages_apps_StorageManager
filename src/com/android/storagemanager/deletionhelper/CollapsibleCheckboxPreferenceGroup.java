@@ -159,7 +159,12 @@ public class CollapsibleCheckboxPreferenceGroup extends PreferenceGroup implemen
         final SavedState myState = new SavedState(superState);
         myState.checked = isChecked();
         myState.collapsed = isCollapsed();
-        return myState;
+        //modify by T2M yubin.ying for FP4S-272 20220704
+        Parcel parcel = Parcel.obtain();
+        parcel.writeParcelable(myState,0);
+        SavedState savedState = parcel.readParcelable(SavedState.class.getClassLoader());
+        return savedState;
+        //modify by T2M yubin.ying for FP4S-272 20220704
     }
 
     @Override
